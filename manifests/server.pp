@@ -93,8 +93,7 @@ class prometheus::server (
   }
 
   -> file { '/etc/systemd/system/prometheus-blackbox-exporter.service.d/override.conf':
-    ensure => file,
-    source => 'puppet:///modules/prometheus/blackbox-override.conf',
+    ensure => absent,
   }
 
   ~> service { 'prometheus-blackbox-exporter':
