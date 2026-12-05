@@ -4,7 +4,10 @@ set -euo pipefail
 
 pacman -Sy
 
+set +e
 updates="$(/usr/bin/pacman -Qu | wc -l)"
+set -e
+
 date="$(date '+%s')"
 
 cat << EOF > /var/lib/node-exporter/pacman.prom.tmp
